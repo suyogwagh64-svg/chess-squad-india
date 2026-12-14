@@ -82,6 +82,7 @@ input{font-size:16px;min-height:44px;width:100%;border-radius:10px;border:1.5px 
 .m span{overflow-wrap:anywhere}
 .m.sys{align-self:center;background:transparent;color:var(--mute);font-size:13px;text-align:center}
 .empty{color:var(--mute);font-size:14px;margin:auto;text-align:center}
+.pin{padding:8px 18px;font-size:13px;font-weight:600;background:light-dark(#fff4e0,#2a2350);color:light-dark(#7a4a00,#ffcf7a);border-bottom:1px solid var(--line)}
 .send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .send button{background:var(--band);color:#fff;flex:none}
 </style>
@@ -98,6 +99,7 @@ input{font-size:16px;min-height:44px;width:100%;border-radius:10px;border:1.5px 
     </div>
     <div class="chat">
       <h3>Lobby chat</h3>
+      <div class="pin">🔒 Only players who have joined this lobby can see this chat.</div>
       <div class="msgs" id="lobbyMsgs"><div class="empty">Join the lobby to chat with the others waiting.</div></div>
       <form class="send" id="lobbySend"><input id="lobbyIn" maxlength="300" placeholder="Say hi to the lobby…" autocomplete="off" disabled><button id="lobbyBtn" disabled>Send</button></form>
     </div>
