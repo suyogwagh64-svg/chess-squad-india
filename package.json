@@ -1,0 +1,14 @@
+{
+  "name": "chess-squad-india",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hop into a lobby, lock in with 5-6 chess players and share a Chess.com Friends & Family plan.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1"
+  }
+}

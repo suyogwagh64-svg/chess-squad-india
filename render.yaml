@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: chess-squad-india
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chess-squad-db
+          property: connectionString
+
+databases:
+  - name: chess-squad-db
+    databaseName: chess_squad
+    plan: free
+    region: singapore
