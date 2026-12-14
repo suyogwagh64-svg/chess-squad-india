@@ -16,7 +16,9 @@ app.use((req, res, next) => {
   res.set("Referrer-Policy", "no-referrer");
   next();
 });
-app.use(express.static(path.join(__dirname, "public"), { maxAge: "10m" }));
+app.use(express.static(path.join(__dirname, "public"), {
+  setHeaders: (res, file) => res.set("Cache-Control", file.endsWith(".html") ? "no-cache" : "public, max-age=600")
+}));
 app.get("/healthz", (req, res) => res.send("ok"));
 
 const server = http.createServer(app);
